@@ -376,8 +376,9 @@ form .btn{width:100%}
       </div>
       <label for="cnt">돌보는 어르신 수<input id="cnt" name="seniors" type="number" inputmode="numeric" min="1" autocomplete="off" placeholder="예: 80…"></label>
       <label for="msg">문의 내용<textarea id="msg" name="message" autocomplete="off"></textarea></label>
-      <button class="btn pri" type="submit">시범 신청 보내기</button>
-      <p id="done" role="status" aria-live="polite">미리보기에서는 신청이 전송되지 않습니다. 정식 오픈 때 받을 이메일을 연결합니다.</p>
+      <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn pri" type="submit" id="send">시범 신청 보내기</button>
+      <p id="done" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -426,6 +427,8 @@ form .btn{width:100%}
   const d=[1.8,1.5,2.3,1.2,1.9,2.6,0.3,1.7,1.6,2.1,1.4,2,2.4,0.4];
   const avg=d.reduce((a,b)=>a+b,0)/d.length, max=2.8;
   document.getElementById('bars').innerHTML=d.map(v=>`<div style="height:${v/max*100}%"></div>`).join('')+`<div class="today" style="height:${0.1/max*100}%;min-height:4px"></div><div class="base" style="bottom:${avg/max*100}%"><span>평소 ${avg.toFixed(1)}km</span></div>`;
+  // 구글 시트 접수용 Apps Script 웹앱 주소
+  const ENDPOINT='';
   const f=document.getElementById('f');
   const need=[['name','이름을 입력해 주세요.'],['tel','연락받을 전화번호를 입력해 주세요.']];
   f.addEventListener('submit',e=>{
@@ -437,7 +440,18 @@ form .btn{width:100%}
       if(bad&&!first)first=el;
     }
     if(first){first.focus();return}
-    document.getElementById('done').style.display='block';
+    const done=document.getElementById('done'), btn=document.getElementById('send');
+    const show=t=>{done.textContent=t;done.style.display='block'};
+    if(!ENDPOINT){show('아직 문의 접수가 연결되지 않았습니다.');return}
+    const body={};for(const el of f.elements)if(el.name)body[el.name]=el.value;
+    btn.disabled=true;btn.textContent='보내는 중…';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+      .then(r=>r.json()).then(r=>{
+        if(!r.ok)throw new Error(r.error);
+        f.reset();show('신청이 접수되었습니다. 확인 후 연락드리겠습니다.');
+      })
+      .catch(()=>show('전송하지 못했습니다. 잠시 후 다시 보내 주세요.'))
+      .finally(()=>{btn.disabled=false;btn.textContent='시범 신청 보내기'});
   });
 }
 </script>
