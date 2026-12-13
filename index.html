@@ -428,7 +428,7 @@ form .btn{width:100%}
   const avg=d.reduce((a,b)=>a+b,0)/d.length, max=2.8;
   document.getElementById('bars').innerHTML=d.map(v=>`<div style="height:${v/max*100}%"></div>`).join('')+`<div class="today" style="height:${0.1/max*100}%;min-height:4px"></div><div class="base" style="bottom:${avg/max*100}%"><span>평소 ${avg.toFixed(1)}km</span></div>`;
   // 구글 시트 접수용 Apps Script 웹앱 주소
-  const ENDPOINT='';
+  const ENDPOINT='https://script.google.com/macros/s/AKfycbydNnoCZdAVViCHjCq7Xm6RgCRd9AkxyxXv39q6eBV9JzLGshq78-L2tLoRLL5OqCF3/exec';
   const f=document.getElementById('f');
   const need=[['name','이름을 입력해 주세요.'],['tel','연락받을 전화번호를 입력해 주세요.']];
   f.addEventListener('submit',e=>{
