@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# 검색·AI 검색 크롤러 허용 (학습만 막고 싶으면 아래 GPTBot·Google-Extended 줄만 Disallow 로)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://www.pulselink.kr/sitemap.xml
